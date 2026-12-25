@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Christmas — Magical Santa Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Snow, Shooting Stars & Santa Stardust Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="overlay-canvas" aria-hidden="true"></canvas>
+
+  <!-- Twinkling Fairy-Light Garland -->
+  <div class="fairy-garland" aria-hidden="true" id="fairy-garland"></div>
+
+  <!-- Animated Flying Santa Claus & Reindeer Sleigh -->
+  <button id="santa-flyer" class="santa-flyer" type="button" title="Click Santa for a Christmas wish!">
+    <svg viewBox="0 0 360 110" class="santa-sleigh-svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="rudolphNose" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffedd5" />
+          <stop offset="40%" stop-color="#ef4444" />
+          <stop offset="100%" stop-color="#991b1b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sleighGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fde68a" />
+          <stop offset="50%" stop-color="#d97706" />
+          <stop offset="100%" stop-color="#fef3c7" />
+        </linearGradient>
+      </defs>
+      <!-- Reins -->
+      <path d="M128 58 Q195 72 288 52" stroke="#fde68a" stroke-width="1.6" fill="none" opacity="0.7" />
+      <!-- Lead Reindeer (Rudolph) -->
+      <g transform="translate(268, 22)">
+        <path d="M18 32 Q32 22 44 30 L50 18 L55 18 L52 32 Q58 36 52 44 L48 56 L42 56 L44 43 L24 44 L18 57 L12 56 L18 40 Z" fill="#92400e"/>
+        <!-- Antlers -->
+        <path d="M46 18 L44 6 M44 12 L38 9 M50 18 L54 7 M53 12 L59 10" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
+        <!-- Glowing Red Nose -->
+        <circle cx="57" cy="34" r="9" fill="url(#rudolphNose)" />
+        <circle cx="56" cy="34" r="3" fill="#ef4444" />
+      </g>
+      <!-- Second Reindeer -->
+      <g transform="translate(202, 28)">
+        <path d="M18 32 Q32 22 44 30 L50 18 L55 18 L52 32 Q58 36 52 44 L48 56 L42 56 L44 43 L24 44 L18 57 L12 56 L18 40 Z" fill="#78350f"/>
+        <path d="M46 18 L44 7 M50 18 L54 8" stroke="#fcd34d" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <!-- Santa's Sleigh -->
+      <g transform="translate(26, 26)">
+        <!-- Runners -->
+        <path d="M10 62 Q48 70 98 62 Q112 60 116 48" stroke="url(#sleighGold)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M28 52 L28 64 M76 52 L76 64" stroke="url(#sleighGold)" stroke-width="3" />
+        <!-- Sleigh Body -->
+        <path d="M16 32 Q12 56 42 56 L86 56 Q102 56 102 36 Q84 42 66 32 L16 32 Z" fill="#b91c1c" stroke="url(#sleighGold)" stroke-width="2"/>
+        <!-- Gift Sack -->
+        <circle cx="34" cy="28" r="14" fill="#15803d" />
+        <rect x="26" y="14" width="12" height="10" rx="2" fill="#fbbf24" />
+        <!-- Santa Claus -->
+        <circle cx="64" cy="24" r="12" fill="#dc2626" />
+        <!-- White Beard & Trim -->
+        <path d="M54 22 Q64 36 74 22 Z" fill="#ffffff" />
+        <!-- Santa Face -->
+        <circle cx="65" cy="17" r="7" fill="#fed7aa" />
+        <!-- Santa Hat -->
+        <path d="M57 14 Q65 0 75 13 Z" fill="#dc2626" />
+        <rect x="56" y="12" width="18" height="4" rx="2" fill="#ffffff" />
+        <circle cx="76" cy="12" r="3" fill="#ffffff" />
+      </g>
+    </svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div id="festive-toast" class="festive-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Top Utility Controls -->
+  <div class="top-controls">
+    <button id="autoplay-btn" class="pill-btn" type="button" title="Auto-play like a Christmas video">
+      <span class="icon">🎬</span>
+      <span id="autoplay-label">Video Mode</span>
+    </button>
+    <button id="music-toggle-btn" class="pill-btn" type="button" title="Toggle Christmas Soundtrack">
+      <span class="icon">🎵</span>
+      <span id="music-toggle-label">Play Song</span>
+    </button>
+    <button id="customize-btn" class="pill-btn" type="button" title="Personalize names, letter & memories">
+      <span class="icon">✨</span>
+      <span>Customize</span>
+    </button>
+  </div>
+
+  <!-- Main Experience Container -->
+  <main id="app" class="app-shell">
+
+    <!-- STAGE 1: Pull-to-Unlock Christmas Ornament -->
+    <section id="stage-pull" class="stage stage-twilight active" aria-label="Pull to unlock">
+      <div class="bokeh-layer" aria-hidden="true">
+        <span class="bokeh b1"></span><span class="bokeh b2"></span>
+        <span class="bokeh b3"></span><span class="bokeh b4"></span>
+      </div>
+
+      <p class="script-eyebrow light" id="pull-eyebrow">A special Christmas surprise for all of you</p>
+
+      <div class="pull-arena" id="pull-arena">
+        <div class="ornament-string" id="ornament-string"></div>
+        <button
+          id="christmas-ornament"
+          class="ornament-btn"
+          type="button"
+          aria-label="Pull down or click to unlock your Christmas surprise"
+        >
+          <svg viewBox="0 0 120 130" class="ornament-svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="ornamentGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fca5a5" />
+                <stop offset="40%" stop-color="#dc2626" />
+                <stop offset="100%" stop-color="#450a0a" />
+              </radialGradient>
+              <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b45309" />
+                <stop offset="50%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="12" r="7" fill="none" stroke="#facc15" stroke-width="3" />
+            <rect x="48" y="17" width="24" height="12" rx="3" fill="url(#capGrad)" />
+            <circle cx="60" cy="76" r="48" fill="url(#ornamentGrad)" />
+            <path d="M16 68 Q60 84 104 68" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-opacity="0.85" />
+            <path d="M16 84 Q60 100 104 84" fill="none" stroke="#fde68a" stroke-width="2" stroke-opacity="0.65" />
+            <ellipse cx="42" cy="54" rx="12" ry="18" transform="rotate(-25 42 54)" fill="#ffffff" fill-opacity="0.28" />
+            <path d="M60 55 L63.5 65 L74 65 L65.5 71 L68.5 81 L60 75 L51.5 81 L54.5 71 L46 65 L56.5 65 Z" fill="#fef08a" />
+          </svg>
+        </button>
+
+        <div class="pull-cue light" id="pull-cue">
+          <span class="arrow-down">↓</span>
+          <span>Pull &amp; let go (or tap)</span>
+        </div>
+      </div>
+
+      <div id="pull-reveal-text" class="pull-reveal hidden">
+        <h1 class="serif-display light-text" id="reveal-quote">Keep shining. Keep growing.</h1>
+        <p class="muted-sub light-muted" id="reveal-sub">Wishing my amazing juniors a very Happy Christmas!</p>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Crimson "Happy Christmas" Banner + Jolly Santa Claus -->
+    <section id="stage-banner" class="stage stage-crimson" aria-label="Happy Christmas title">
+      <div class="bokeh-layer" aria-hidden="true">
+        <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      </div>
+      <div class="banner-inner">
+        <!-- Detailed Jolly Santa Claus Portrait SVG -->
+        <div class="santa-hero-badge" aria-hidden="true">
+          <svg viewBox="0 0 180 180" class="santa-portrait-svg">
+            <defs>
+              <radialGradient id="santaGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde68a" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="90" cy="90" r="85" fill="url(#santaGlow)" />
+            <!-- Santa Coat Shoulders -->
+            <path d="M35 162 C35 122 145 122 145 162 Z" fill="#b91c1c" />
+            <rect x="82" y="128" width="16" height="34" fill="#ffffff" rx="4" />
+            <!-- Belt -->
+            <rect x="42" y="148" width="96" height="10" fill="#1f2937" rx="3" />
+            <rect x="80" y="145" width="20" height="16" fill="none" stroke="#fbbf24" stroke-width="3" rx="3" />
+            <!-- Face -->
+            <circle cx="90" cy="84" r="32" fill="#fed7aa" />
+            <!-- Rosy Cheeks -->
+            <circle cx="72" cy="90" r="6" fill="#f87171" fill-opacity="0.45" />
+            <circle cx="108" cy="90" r="6" fill="#f87171" fill-opacity="0.45" />
+            <!-- Eyes & Glasses -->
+            <circle cx="78" cy="80" r="3.2" fill="#1e293b" />
+            <circle cx="102" cy="80" r="3.2" fill="#1e293b" />
+            <circle cx="78" cy="80" r="7.5" fill="none" stroke="#fbbf24" stroke-width="1.8" />
+            <circle cx="102" cy="80" r="7.5" fill="none" stroke="#fbbf24" stroke-width="1.8" />
+            <line x1="85.5" y1="80" x2="94.5" y2="80" stroke="#fbbf24" stroke-width="1.8" />
+            <!-- Nose -->
+            <circle cx="90" cy="87" r="5" fill="#fb7185" />
+            <!-- Lush Beard & Mustache -->
+            <path d="M56 88 Q54 134 90 138 Q126 134 124 88 Q108 102 90 98 Q72 102 56 88 Z" fill="#ffffff" />
+            <path d="M68 92 Q80 86 90 93 Q100 86 112 92 Q100 100 90 96 Q80 100 68 92 Z" fill="#f8fafc" />
+            <!-- Santa Hat -->
+            <path d="M56 66 Q88 18 130 56 Q118 68 56 66 Z" fill="#dc2626" />
+            <rect x="53" y="60" width="74" height="14" rx="7" fill="#ffffff" />
+            <circle cx="132" cy="58" r="9" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <p class="script-eyebrow light">Ho Ho Ho! This one is for you...</p>
+        <h1 class="hero-christmas" id="banner-title">Happy Christmas</h1>
+        <div class="festive-divider">❄ ✦ 🎅 ✦ ❄</div>
+        <button id="banner-next-btn" class="btn-light" type="button">Open your story</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: Growing Christmas Tree with Twinkling Lights -->
+    <section id="stage-tree" class="stage stage-twilight" aria-label="Growing Christmas Tree">
+      <div class="tree-layout">
+        <div class="tree-copy">
+          <p class="script-eyebrow light" id="tree-title">Made for you, by hand</p>
+          <h2 class="serif-heading light-text" id="tree-body">
+            Wishing you warmth, laughter, and every cozy moment this Christmas and beyond.
+          </h2>
+          <button id="tree-next-btn" class="btn-light hidden" type="button">Unwrap your gift →</button>
+        </div>
+        <div class="tree-canvas-wrap">
+          <canvas id="tree-canvas" width="500" height="540"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Tap-to-Open Gift Box -->
+    <section id="stage-gift" class="stage" aria-label="Christmas Gift Box">
+      <div class="gift-wrap">
+        <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Tap to open your gift">
+          <div class="gift-lid" id="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="gift-ribbon-h"></div>
+          </div>
+          <div class="gift-base">
+            <div class="gift-ribbon-v"></div>
+          </div>
+        </button>
+        <p class="script-large" id="gift-for-label">For you</p>
+        <p class="muted-hint">(tap to unwrap)</p>
+      </div>
+    </section>
+
+    <!-- STAGE 5: Polaroid Collage Fan -->
+    <section id="stage-collage" class="stage" aria-label="Memory Collage">
+      <div class="collage-header">
+        <h2 class="serif-display" id="collage-heading">From me to you.</h2>
+        <p class="muted-sub" id="collage-subheading">This is how much this Christmas means.</p>
+      </div>
+
+      <div class="polaroid-fan" id="polaroid-fan"></div>
+
+      <div class="collage-footer">
+        <p class="script-eyebrow" id="collage-built-by">See what I built for you</p>
+        <button id="collage-next-btn" class="btn-primary" type="button">Enter the Wonderland</button>
+      </div>
+    </section>
+
+    <!-- STAGE 6: The Glowing Wonderland Door -->
+    <section id="stage-door" class="stage stage-night" aria-label="Enter Christmas Wonderland">
+      <p class="door-eyebrow" id="door-title">Me built you a Christmas Wonderland.</p>
+      <div class="door-frame-wrap">
+        <div class="door-glow-behind"></div>
+        <button id="wonderland-door" class="door-btn" type="button" aria-label="Tap door to enter">
+          <div class="door-leaf" id="door-leaf">
+            <div class="door-wreath">🎄</div>
+            <div class="door-sign">
+              <span class="script-sign" id="door-prompt">Come in</span>
+              <small>(tap door to enter)</small>
+            </div>
+            <div class="door-knob"></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 7: The 4 Interactive Rooms -->
+    <section id="stage-rooms" class="stage stage-rooms" aria-label="Christmas Wonderland Rooms">
+      <header class="rooms-header">
+        <div class="rooms-dots" id="rooms-dots" role="tablist" aria-label="Rooms">
+          <button class="room-dot active" data-room="0" type="button" title="Room 1: Scratch &amp; Reveal">1</button>
+          <button class="room-dot" data-room="1" type="button" title="Room 2: Photo Moments">2</button>
+          <button class="room-dot" data-room="2" type="button" title="Room 3: Sealed Letter">3</button>
+          <button class="room-dot" data-room="3" type="button" title="Room 4: Christmas Promises">4</button>
+        </div>
+        <span class="room-counter" id="room-counter">Room 1 of 4</span>
+      </header>
+
+      <!-- ROOM 1: Scratch-off Surprise -->
+      <article class="room-panel active" id="room-0">
+        <h2 class="serif-heading" id="scratch-heading">A Little Christmas Secret</h2>
+        <p class="muted-sub" id="scratch-instruction">Scratch the frost away to reveal your surprise</p>
+
+        <div class="scratch-card">
+          <div class="scratch-secret-content">
+            <div class="secret-badge">🎅 ✦ ❄</div>
+            <h3 class="serif-display" id="scratch-secret-title">Believe in yourselves!</h3>
+            <p id="scratch-secret-note"></p>
+          </div>
+          <canvas id="scratch-canvas" width="380" height="240"></canvas>
+        </div>
+
+        <div class="room-actions">
+          <button id="scratch-reveal-btn" class="btn-ghost" type="button">Reveal all</button>
+          <button class="btn-primary next-room-btn" data-next="1" type="button">Next room →</button>
+        </div>
+      </article>
+
+      <!-- ROOM 2: Photo Memory Card -->
+      <article class="room-panel" id="room-1">
+        <h2 class="serif-heading">This moment felt special</h2>
+        <p class="muted-sub">Flip through our favorite winter memories</p>
+
+        <div class="memory-showcase">
+          <div class="featured-polaroid">
+            <div class="polaroid-art ken-burns" id="featured-art"></div>
+            <div class="polaroid-meta">
+              <span class="polaroid-date" id="featured-date">December 25</span>
+              <h3 class="script-large" id="featured-title">Cozy Winter Evenings</h3>
+              <p id="featured-caption">Warm lights, quiet laughs, and nowhere else I'd rather be.</p>
+            </div>
+          </div>
+
+          <div class="memory-controls">
+            <button id="like-memory-btn" class="pill-action" type="button">
+              <span>❤️</span> <span id="like-count">1</span>
+            </button>
+            <button id="prev-memory-btn" class="pill-action" type="button">← Prev</button>
+            <button id="next-memory-btn" class="pill-action" type="button">Next →</button>
+          </div>
+        </div>
+
+        <div class="room-actions">
+          <button class="btn-primary next-room-btn" data-next="2" type="button">Next room →</button>
+        </div>
+      </article>
+
+      <!-- ROOM 3: Sealed Letter + Soundtrack Player -->
+      <article class="room-panel" id="room-2">
+        <h2 class="serif-heading">A letter, sealed just for you</h2>
+        <p class="muted-sub" id="envelope-hint">Tap the wax seal to open it</p>
+
+        <div id="envelope-wrap" class="envelope-wrap">
+          <button id="open-envelope-btn" class="envelope-btn" type="button" aria-label="Open sealed letter">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">
+              <span>❄</span>
+            </div>
+          </button>
+        </div>
+
+        <div id="opened-letter" class="letter-paper hidden">
+          <div class="letter-header">
+            <span class="script-large" id="letter-title">A Christmas Note</span>
+          </div>
+          <div class="letter-body" id="letter-body"></div>
+          <p class="letter-signoff" id="letter-signoff"></p>
+
+          <div class="voice-player">
+            <button id="voice-play-btn" class="voice-play-btn" type="button" aria-label="Play Christmas soundtrack">
+              ▶
+            </button>
+            <div class="voice-info">
+              <span class="voice-label" id="voice-label">Play Christmas Soundtrack</span>
+              <div class="voice-wave">
+                <div class="voice-progress" id="voice-progress"></div>
+              </div>
+            </div>
+            <div class="eq-bars" id="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="room-actions">
+          <button class="btn-primary next-room-btn" data-next="3" type="button">One last room →</button>
+        </div>
+      </article>
+
+      <!-- ROOM 4: Promises / Wishes Checklist -->
+      <article class="room-panel" id="room-3">
+        <h2 class="serif-heading">Tick the goals you'll carry forward</h2>
+        <p class="muted-sub">Holiday wishes &amp; goals for the new year</p>
+
+        <div class="promises-card" id="promises-card">
+          <div class="sealed-stamp hidden" id="sealed-stamp">SEALED BY SANTA 🎅</div>
+          <ul class="promises-list" id="promises-list"></ul>
+          <button id="seal-promises-btn" class="btn-primary full-width" type="button" disabled>
+            Lock in our goals (0/5)
+          </button>
+        </div>
+
+        <div id="final-celebration" class="final-celebration hidden">
+          <p class="script-large">Happy Christmas! May every wish come true. 🎄✨</p>
+          <button id="replay-btn" class="btn-ghost" type="button">↺ Replay from start</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Customizer Modal -->
+  <div id="customize-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="serif-heading">Personalize Your Christmas Gift</h2>
+        <button id="close-modal-btn" class="close-x" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="customize-form" class="modal-form">
+        <div class="form-row">
+          <label>
+            Recipient's Name
+            <input type="text" id="input-recipient" placeholder="e.g. Riya" />
+          </label>
+          <label>
+            Your Name
+            <input type="text" id="input-sender" placeholder="e.g. Akshit" />
+          </label>
+        </div>
+        <label>
+          Main Greeting
+          <input type="text" id="input-greeting" placeholder="Happy Christmas" />
+        </label>
+        <label>
+          Custom MP3 Song URL (optional)
+          <input type="text" id="input-song-url" placeholder="e.g. ./my-christmas-song.mp3 (leave empty for built-in soundtrack)" />
+        </label>
+        <label>
+          Your Letter
+          <textarea id="input-letter" rows="5" placeholder="Write your heartfelt message..."></textarea>
+        </label>
+        <label>
+          Promises (one per line)
+          <textarea id="input-promises" rows="4"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="reset-config-btn" class="btn-ghost">Reset defaults</button>
+          <button type="submit" class="btn-primary">Save &amp; Apply</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

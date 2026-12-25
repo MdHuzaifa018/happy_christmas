@@ -1,0 +1,1174 @@
+/* ==========================================================================
+   HAPPY CHRISTMAS — CINEMATIC SANTA CLAUS EDITION
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #fbf6ee;
+  --bg-warm: #f5ebd9;
+  --bg-crimson: #7f1d1d;
+  --bg-night: #120d16;
+  --accent-berry: #b91c1c;
+  --accent-pine: #14532d;
+  --accent-gold: #e0a846;
+  --ink: #291d1a;
+  --ink-muted: #6e5a54;
+  --card-bg: #fffdf9;
+  --border-soft: rgba(41, 29, 26, 0.12);
+  --shadow-soft: 0 22px 55px rgba(20, 10, 12, 0.18);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-night);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Snow & Confetti Canvases */
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.overlay-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 65;
+}
+
+/* ==========================================================================
+   TWINKLING FAIRY-LIGHT GARLAND
+   ========================================================================== */
+.fairy-garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 75;
+  padding: 0 12px;
+}
+
+.fairy-bulb {
+  position: relative;
+  width: 10px;
+  height: 14px;
+  margin-top: 8px;
+  border-radius: 50% 50% 55% 55%;
+  animation: bulbTwinkle 2.2s ease-in-out infinite;
+}
+
+.fairy-bulb::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 3px;
+  width: 4px;
+  height: 8px;
+  background: #3f3f46;
+  border-radius: 2px;
+}
+
+.fairy-bulb.gold { background: #fde047; box-shadow: 0 0 14px 4px rgba(253, 224, 71, 0.75); }
+.fairy-bulb.red { background: #f87171; box-shadow: 0 0 14px 4px rgba(248, 113, 113, 0.75); animation-delay: 0.55s; }
+.fairy-bulb.green { background: #4ade80; box-shadow: 0 0 14px 4px rgba(74, 222, 128, 0.7); animation-delay: 1.1s; }
+.fairy-bulb.warm { background: #fed7aa; box-shadow: 0 0 14px 4px rgba(254, 215, 170, 0.75); animation-delay: 1.65s; }
+
+/* ==========================================================================
+   ANIMATED FLYING SANTA CLAUS & SLEIGH
+   ========================================================================== */
+.santa-flyer {
+  position: fixed;
+  top: 42px;
+  left: -380px;
+  width: 240px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  z-index: 60;
+  filter: drop-shadow(0 6px 18px rgba(251, 191, 36, 0.45));
+  animation: santaGlide 22s linear infinite;
+}
+
+.santa-sleigh-svg {
+  width: 100%;
+  height: auto;
+  animation: sleighBob 1.8s ease-in-out infinite;
+}
+
+/* Toast Notification */
+.festive-toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(127, 29, 29, 0.94);
+  color: #fef3c7;
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  z-index: 95;
+  animation: fadeUpIn 0.35s ease;
+}
+
+/* Top Controls */
+.top-controls {
+  position: fixed;
+  top: 18px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 80;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(28, 18, 24, 0.72);
+  backdrop-filter: blur(10px);
+  color: #fdf6ec;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(127, 29, 29, 0.9);
+}
+
+.pill-btn.active-mode {
+  background: #b91c1c;
+  border-color: #fde68a;
+  color: #fef3c7;
+}
+
+/* ==========================================================================
+   STAGE SYSTEM & BACKDROPS
+   ========================================================================== */
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 32px;
+  background-color: var(--bg-ivory);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.03);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.75s ease;
+  overflow-y: auto;
+}
+
+.stage.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 10;
+}
+
+.stage-twilight {
+  background:
+    linear-gradient(180deg, rgba(14, 12, 26, 0.72) 0%, rgba(44, 14, 24, 0.84) 100%),
+    url("assets/santa-sleigh.jpg") center / cover no-repeat;
+  color: #fdf6ec;
+}
+
+.stage-crimson {
+  background: radial-gradient(circle at 50% 40%, #a61c1c 0%, #681014 60%, #2a0709 100%);
+  color: #fdf6ec;
+}
+
+.stage-night {
+  background: radial-gradient(circle at 50% 45%, #2b1620 0%, #110a10 85%);
+  color: #fdf6ec;
+}
+
+.stage-rooms {
+  background: radial-gradient(circle at 50% 0%, #fffaf0 0%, #f5ebd9 100%);
+  justify-content: flex-start;
+  padding-top: 76px;
+  padding-bottom: 56px;
+}
+
+/* Floating Golden Bokeh Orbs */
+.bokeh-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.32) 0%, rgba(253, 224, 71, 0) 70%);
+  animation: bokehFloat 10s ease-in-out infinite;
+}
+
+.bokeh.b1 { width: 220px; height: 220px; top: 12%; left: 8%; }
+.bokeh.b2 { width: 160px; height: 160px; bottom: 15%; right: 10%; animation-delay: 2.5s; }
+.bokeh.b3 { width: 120px; height: 120px; top: 60%; left: 18%; animation-delay: 4.5s; }
+.bokeh.b4 { width: 190px; height: 190px; top: 20%; right: 20%; animation-delay: 6.5s; }
+
+/* Typography */
+.script-eyebrow {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  color: var(--accent-berry);
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.script-eyebrow.light {
+  color: #fde68a;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.script-large {
+  font-family: var(--font-script);
+  font-size: 1.95rem;
+  color: var(--accent-berry);
+  margin: 8px 0 4px;
+}
+
+.serif-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.serif-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.light-text { color: #fffaf0; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
+.light-muted { color: rgba(255, 245, 232, 0.85) !important; }
+
+.muted-sub {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  margin: 0 0 20px;
+  text-align: center;
+  max-width: 52ch;
+}
+
+.muted-hint {
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  margin: 4px 0 0;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-light,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.22s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #fffaf5;
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.34);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(185, 28, 28, 0.44);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary.full-width {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.btn-light {
+  background: linear-gradient(135deg, #fffdf8, #fde68a);
+  color: #7f1d1d;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.btn-light:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-soft);
+}
+
+.btn-ghost:hover {
+  background: rgba(41, 29, 26, 0.06);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   STAGE 1: Pull-to-Unlock Ornament
+   ========================================================================== */
+.pull-arena {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 270px;
+  user-select: none;
+  touch-action: none;
+}
+
+.ornament-string {
+  width: 2px;
+  height: 54px;
+  background: linear-gradient(to bottom, rgba(253, 224, 71, 0.2), #fde047);
+  transition: height 0.15s ease-out;
+}
+
+.ornament-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  width: 116px;
+  height: 126px;
+  cursor: grab;
+  filter: drop-shadow(0 14px 30px rgba(239, 68, 68, 0.55));
+  animation: gentleSwing 3.4s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ornament-btn:active {
+  cursor: grabbing;
+  animation: none;
+}
+
+.ornament-svg { width: 100%; height: 100%; }
+
+.pull-cue {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 245, 232, 0.8);
+}
+
+.arrow-down {
+  font-size: 1.15rem;
+  animation: bobDown 1.4s ease-in-out infinite;
+}
+
+.pull-reveal {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  text-align: center;
+  animation: fadeUpIn 0.7s ease forwards;
+}
+
+/* ==========================================================================
+   STAGE 2: Crimson Banner + Santa Portrait
+   ========================================================================== */
+.banner-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+}
+
+.santa-hero-badge {
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 8px;
+  animation: santaBounce 3.2s ease-in-out infinite;
+}
+
+.santa-portrait-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.hero-christmas {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3rem, 9vw, 5.4rem);
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.05;
+  color: #fffaf0;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.42);
+  animation: fadeUpIn 0.85s ease forwards;
+}
+
+.festive-divider {
+  margin: 18px 0 26px;
+  font-size: 1.25rem;
+  letter-spacing: 0.4em;
+  color: #fde68a;
+}
+
+/* ==========================================================================
+   STAGE 3: Growing Christmas Tree
+   ========================================================================== */
+.tree-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 28px;
+  max-width: 980px;
+  width: 100%;
+}
+
+.tree-copy {
+  text-align: left;
+  padding: 12px;
+}
+
+.tree-copy .script-eyebrow,
+.tree-copy .serif-heading {
+  text-align: left;
+}
+
+.tree-canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+#tree-canvas {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.45));
+}
+
+/* ==========================================================================
+   STAGE 4: Gift Box
+   ========================================================================== */
+.gift-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-box-btn {
+  position: relative;
+  width: 162px;
+  height: 162px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 18px;
+  animation: giftWiggle 2.6s ease-in-out infinite;
+}
+
+.gift-lid {
+  position: relative;
+  width: 170px;
+  height: 40px;
+  left: -4px;
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+  border-radius: 8px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+}
+
+.gift-base {
+  position: relative;
+  width: 154px;
+  height: 116px;
+  margin: -4px auto 0;
+  background: linear-gradient(160deg, #b91c1c, #7f1d1d);
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 22px 38px rgba(127, 29, 29, 0.28);
+}
+
+.gift-ribbon-v,
+.gift-ribbon-h {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #d97706, #fde047, #d97706);
+}
+
+.gift-bow {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 26px;
+}
+
+.bow-loop {
+  position: absolute;
+  width: 32px;
+  height: 22px;
+  border: 5px solid #f59e0b;
+  border-radius: 50% 50% 0 50%;
+}
+
+.bow-loop.left { left: 4px; transform: rotate(-18deg); }
+.bow-loop.right { right: 4px; border-radius: 50% 50% 50% 0; transform: rotate(18deg); }
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 16px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: #fde047;
+  border-radius: 6px;
+}
+
+.gift-box-btn.opened { animation: none; }
+.gift-box-btn.opened .gift-lid {
+  transform: translateY(-84px) rotate(-16deg);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   STAGE 5: Polaroid Collage Fan (with Ken Burns)
+   ========================================================================== */
+.collage-header { text-align: center; margin-bottom: 16px; }
+
+.polaroid-fan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  max-width: 920px;
+  margin: 12px 0 28px;
+}
+
+.polaroid-card {
+  width: 182px;
+  background: #ffffff;
+  padding: 10px 10px 16px;
+  border-radius: 5px;
+  box-shadow: 0 16px 34px rgba(41, 29, 26, 0.16);
+  transform: rotate(var(--rot, -3deg));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) scale(1.08) translateY(-6px);
+  z-index: 5;
+  box-shadow: 0 26px 48px rgba(41, 29, 26, 0.25);
+}
+
+.polaroid-thumb {
+  width: 100%;
+  height: 152px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.polaroid-thumb img,
+.polaroid-thumb svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+.polaroid-caption {
+  font-family: var(--font-script);
+  font-size: 1.18rem;
+  text-align: center;
+  margin: 10px 0 0;
+  color: var(--ink);
+}
+
+.collage-footer { text-align: center; }
+
+/* ==========================================================================
+   STAGE 6: Glowing Wonderland Door
+   ========================================================================== */
+.door-eyebrow {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  color: #fde68a;
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+.door-frame-wrap {
+  position: relative;
+  width: 224px;
+  height: 334px;
+  perspective: 950px;
+}
+
+.door-glow-behind {
+  position: absolute;
+  inset: 6px;
+  border-radius: 112px 112px 8px 8px;
+  background: radial-gradient(circle at 50% 45%, #fffbeb, #f59e0b 65%, #78350f 100%);
+  box-shadow: 0 0 80px rgba(251, 191, 36, 0.65);
+}
+
+.door-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 6px solid #78350f;
+  border-radius: 118px 118px 8px 8px;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.door-leaf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 110px 110px 4px 4px;
+  background: linear-gradient(165deg, #7f1d1d 0%, #3b0d11 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transform-origin: left center;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55);
+}
+
+.door-btn.open .door-leaf { transform: rotateY(-110deg); }
+.door-wreath { font-size: 2.7rem; margin-bottom: 12px; }
+
+.door-sign { display: flex; flex-direction: column; align-items: center; color: #fef3c7; }
+.script-sign { font-family: var(--font-script); font-size: 2rem; }
+.door-sign small { opacity: 0.8; font-size: 0.75rem; margin-top: 4px; }
+
+.door-knob {
+  position: absolute;
+  right: 18px;
+  top: 54%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #b45309);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   STAGE 7: Interactive Rooms
+   ========================================================================== */
+.rooms-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.rooms-dots { display: flex; gap: 10px; }
+
+.room-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--card-bg);
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.room-dot.active {
+  background: var(--accent-berry);
+  color: #fff;
+  border-color: var(--accent-berry);
+  transform: scale(1.1);
+}
+
+.room-counter { font-size: 0.8rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+
+.room-panel {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  animation: fadeUpIn 0.5s ease forwards;
+}
+
+.room-panel.active { display: flex; }
+
+.room-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Room 1: Scratch Card */
+.scratch-card {
+  position: relative;
+  width: min(380px, 92vw);
+  height: 240px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fffdf8, #f7ead7);
+  border: 2px solid rgba(194, 142, 58, 0.35);
+  box-shadow: var(--shadow-soft);
+}
+
+.scratch-secret-content {
+  position: absolute;
+  inset: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.secret-badge { color: var(--accent-gold); letter-spacing: 0.3em; margin-bottom: 8px; }
+.scratch-secret-content h3 { font-size: 1.65rem; margin-bottom: 8px; color: var(--accent-berry); }
+.scratch-secret-content p { font-size: 0.92rem; line-height: 1.5; color: var(--ink); margin: 0; }
+
+#scratch-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 2;
+}
+
+/* Room 2: Featured Polaroid */
+.memory-showcase { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+.featured-polaroid {
+  width: min(370px, 90vw);
+  background: #ffffff;
+  padding: 16px 16px 22px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease;
+}
+
+.featured-polaroid:hover { transform: translateY(-4px) rotate(-0.8deg); }
+
+.polaroid-art { width: 100%; height: 224px; border-radius: 4px; overflow: hidden; }
+.polaroid-art img,
+.polaroid-art svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+.polaroid-meta { padding-top: 14px; text-align: center; }
+.polaroid-date { font-size: 0.78rem; color: var(--accent-gold); font-weight: 700; letter-spacing: 0.06em; }
+.polaroid-meta p { margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+.memory-controls { display: flex; gap: 10px; }
+
+.pill-action {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--card-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.pill-action:hover { background: #fff; transform: translateY(-1px); }
+
+/* Room 3: Envelope & Letter */
+.envelope-wrap { margin: 12px 0; }
+
+.envelope-btn {
+  position: relative;
+  width: 280px;
+  height: 185px;
+  background: linear-gradient(155deg, #f3e2c7, #e5cba6);
+  border: 1px solid rgba(120, 53, 15, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.22s ease;
+}
+
+.envelope-btn:hover { transform: translateY(-4px); }
+
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 102px;
+  background: linear-gradient(180deg, #ebd3b0, #dec096);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.wax-seal {
+  position: absolute;
+  left: 50%; top: 52%;
+  transform: translate(-50%, -50%);
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 70%, #7f1d1d);
+  color: #fef3c7;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 14px rgba(127, 29, 29, 0.45);
+}
+
+.letter-paper {
+  width: min(520px, 94vw);
+  background: #fffdf8;
+  border: 1px solid rgba(194, 142, 58, 0.25);
+  border-radius: 14px;
+  padding: 28px 26px;
+  box-shadow: var(--shadow-soft);
+  animation: fadeUpIn 0.55s ease forwards;
+}
+
+.letter-body p {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  line-height: 1.65;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.letter-signoff {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  color: var(--accent-berry);
+  text-align: right;
+  margin: 12px 0 20px;
+}
+
+.voice-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border-soft);
+}
+
+.voice-play-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-berry);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.voice-info { flex: 1; min-width: 0; }
+.voice-label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+
+.voice-wave {
+  width: 100%; height: 6px;
+  border-radius: 999px;
+  background: rgba(41, 29, 26, 0.12);
+  overflow: hidden;
+}
+
+.voice-progress {
+  width: 0%; height: 100%;
+  background: var(--accent-berry);
+  transition: width 0.25s linear;
+}
+
+/* Equalizer Bars */
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.eq-bars span {
+  width: 3px;
+  height: 5px;
+  background: var(--accent-berry);
+  border-radius: 2px;
+}
+
+.eq-bars.playing span {
+  animation: eqBounce 0.7s ease-in-out infinite alternate;
+}
+.eq-bars.playing span:nth-child(2) { animation-delay: 0.15s; }
+.eq-bars.playing span:nth-child(3) { animation-delay: 0.3s; }
+.eq-bars.playing span:nth-child(4) { animation-delay: 0.45s; }
+
+/* Room 4: Promises */
+.promises-card {
+  position: relative;
+  width: min(460px, 94vw);
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.promises-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.promise-item label {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(251, 246, 238, 0.75);
+  border: 1px solid rgba(41, 29, 26, 0.08);
+  cursor: pointer;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  transition: background-color 0.18s ease;
+}
+
+.promise-item label:hover { background: var(--bg-warm); }
+.promise-item input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--accent-berry);
+  width: 17px; height: 17px;
+  flex-shrink: 0;
+}
+
+.sealed-stamp {
+  position: absolute;
+  top: 16px; right: 18px;
+  padding: 6px 14px;
+  border: 3px solid var(--accent-pine);
+  color: var(--accent-pine);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  border-radius: 8px;
+  transform: rotate(10deg);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 18px rgba(20, 83, 45, 0.18);
+  animation: stampIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.final-celebration { margin-top: 22px; text-align: center; animation: fadeUpIn 0.5s ease forwards; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(20, 12, 14, 0.62);
+  backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: min(540px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.modal-header h2 { text-align: left; margin: 0; font-size: 1.45rem; }
+.close-x { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--ink-muted); }
+
+.modal-form { display: flex; flex-direction: column; gap: 12px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-form label { display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.modal-form input,
+.modal-form textarea {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  background: #fff;
+  color: var(--ink);
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+/* Keyframes */
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+
+@keyframes santaGlide {
+  0% { left: -340px; transform: translateY(14px) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { left: calc(100vw + 80px); transform: translateY(10px) rotate(-2deg); }
+}
+
+@keyframes sleighBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes santaBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes bokehFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -22px) scale(1.12); }
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-2%, -2%); }
+}
+
+@keyframes eqBounce {
+  from { height: 4px; }
+  to { height: 18px; }
+}
+
+@keyframes gentleSwing {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes bobDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes giftWiggle {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  93% { transform: rotate(-3deg); }
+  96% { transform: rotate(3deg); }
+}
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stampIn {
+  from { opacity: 0; transform: scale(1.6) rotate(18deg); }
+  to { opacity: 1; transform: scale(1) rotate(10deg); }
+}
+
+@media (max-width: 760px) {
+  .tree-layout { grid-template-columns: 1fr; text-align: center; }
+  .tree-copy .script-eyebrow,
+  .tree-copy .serif-heading { text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .santa-flyer { width: 170px; top: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
