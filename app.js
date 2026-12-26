@@ -64,8 +64,10 @@
   // --------------------------------------------------------------------------
   const snowCanvas = document.getElementById("snow-canvas");
   const snowCtx = snowCanvas.getContext("2d");
+  const santaFlyerEl = document.getElementById("santa-flyer");
   let snowflakes = [];
   let shootingStars = [];
+  let santaSparkles = [];
 
   function resizeSnow() {
     snowCanvas.width = window.innerWidth;
@@ -137,6 +139,38 @@
       s.x += s.vx;
       s.y += s.vy;
       s.life -= 0.025;
+    }
+
+    // Golden Stardust Trail behind Flying Santa
+    if (santaFlyerEl) {
+      const rect = santaFlyerEl.getBoundingClientRect();
+      if (rect.right > 0 && rect.left < snowCanvas.width) {
+        for (let i = 0; i < 2; i++) {
+          santaSparkles.push({
+            x: rect.left + rect.width * 0.16 + (Math.random() - 0.5) * 16,
+            y: rect.top + rect.height * 0.62 + (Math.random() - 0.5) * 14,
+            vx: -1.2 - Math.random() * 1.4,
+            vy: 0.3 + Math.random() * 0.9,
+            r: 1.5 + Math.random() * 2.5,
+            life: 1
+          });
+        }
+      }
+    }
+    santaSparkles = santaSparkles.filter((sp) => sp.life > 0);
+    for (const sp of santaSparkles) {
+      snowCtx.save();
+      snowCtx.globalAlpha = sp.life;
+      snowCtx.fillStyle = sp.life > 0.5 ? "#fde047" : "#fef3c7";
+      snowCtx.shadowColor = "#fbbf24";
+      snowCtx.shadowBlur = 8;
+      snowCtx.beginPath();
+      snowCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      snowCtx.fill();
+      snowCtx.restore();
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= 0.028;
     }
 
     requestAnimationFrame(tickSnow);
