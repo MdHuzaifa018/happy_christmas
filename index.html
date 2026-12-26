@@ -78,8 +78,12 @@
   <!-- Toast Notification -->
   <div id="festive-toast" class="festive-toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- Top Utility Controls -->
-  <div class="top-controls">
+  <!-- Top Utility Controls (shown on inner stages; Home has its own Aurora navbar) -->
+  <div class="top-controls hidden" id="floating-controls">
+    <button id="home-btn" class="pill-btn" type="button" title="Back to Home">
+      <span class="icon">🏠</span>
+      <span>Home</span>
+    </button>
     <button id="autoplay-btn" class="pill-btn" type="button" title="Auto-play like a Christmas video">
       <span class="icon">🎬</span>
       <span id="autoplay-label">Video Mode</span>
@@ -97,8 +101,60 @@
   <!-- Main Experience Container -->
   <main id="app" class="app-shell">
 
+    <!-- STAGE 0: AURORA CHRISTMAS HOME PAGE (inspired by aurora-two-rosy.vercel.app) -->
+    <section id="stage-home" class="stage aurora-home active" aria-label="Aurora Christmas Home">
+      <!-- Aurora Borealis Northern Lights Glow -->
+      <div class="aurora-ribbons" aria-hidden="true">
+        <div class="aurora-band band-1"></div>
+        <div class="aurora-band band-2"></div>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Glassmorphic Aurora Navbar -->
+      <header class="aurora-navbar">
+        <a href="#home" class="navbar-logo" id="nav-logo-link">
+          <span class="logo-icon">❄</span>
+          <span>Aurora<strong>Christmas</strong></span>
+        </a>
+
+        <nav class="navbar-links" id="aurora-nav-links" aria-label="Primary">
+          <a href="#ornament" data-jump-stage="1">Ornament</a>
+          <a href="#tree" data-jump-stage="3">Tree</a>
+          <a href="#memories" data-jump-stage="5">Memories</a>
+          <a href="#wonderland" data-jump-stage="6">Wonderland</a>
+          <a href="#letter" data-jump-room="2">Letter</a>
+        </nav>
+
+        <div class="navbar-actions">
+          <button id="home-music-btn" class="navbar-pill" type="button">🎵 Song</button>
+          <button id="home-customize-btn" class="navbar-pill" type="button">✨ Edit</button>
+          <button id="home-gift-btn" class="navbar-gift" type="button">🎁 Open Gift</button>
+        </div>
+      </header>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <p class="hero-subtitle" id="home-subtitle">✦ A MAGICAL CHRISTMAS SURPRISE · FOR OUR JUNIORS</p>
+        <h1 class="hero-title" id="home-title">
+          Celebrate the Magic of <span>Christmas</span>
+        </h1>
+        <p class="hero-description" id="home-description">
+          Wishing an amazing batch of juniors a season wrapped in warmth, laughter, and bright new beginnings. Step inside this little winter wonderland made just for you.
+        </p>
+        <div class="hero-cta-row">
+          <button id="home-start-btn" class="hero-button" type="button">Begin the Journey →</button>
+          <button id="home-video-btn" class="hero-button-ghost" type="button">🎬 Watch as Video</button>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" id="home-scroll-cue">
+        <span>Click Begin or Explore Above</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+
     <!-- STAGE 1: Pull-to-Unlock Christmas Ornament -->
-    <section id="stage-pull" class="stage stage-twilight active" aria-label="Pull to unlock">
+    <section id="stage-pull" class="stage stage-twilight" aria-label="Pull to unlock">
       <div class="bokeh-layer" aria-hidden="true">
         <span class="bokeh b1"></span><span class="bokeh b2"></span>
         <span class="bokeh b3"></span><span class="bokeh b4"></span>

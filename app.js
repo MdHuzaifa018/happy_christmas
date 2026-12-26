@@ -19,6 +19,7 @@
   let config = loadConfig();
 
   const stageIds = [
+    "stage-home",
     "stage-pull",
     "stage-banner",
     "stage-tree",
@@ -295,9 +296,11 @@
 
   function syncMusicUI() {
     const label = document.getElementById("music-toggle-label");
+    const homeMusicBtn = document.getElementById("home-music-btn");
     const voiceBtn = document.getElementById("voice-play-btn");
     const eq = document.getElementById("eq-bars");
     label.textContent = isMusicPlaying ? "Song: Playing" : "Play Song";
+    if (homeMusicBtn) homeMusicBtn.textContent = isMusicPlaying ? "🎵 Playing" : "🎵 Song";
     if (voiceBtn) voiceBtn.textContent = isMusicPlaying ? "❚❚" : "▶";
     if (eq) eq.classList.toggle("playing", isMusicPlaying);
   }
@@ -394,19 +397,22 @@
   function runVideoStep() {
     if (!videoModeActive) return;
     if (currentStageIdx === 0) {
-      triggerPullUnlock();
+      goToStage(1);
+      videoTimer = setTimeout(() => runVideoStep(), 900);
     } else if (currentStageIdx === 1) {
-      videoTimer = setTimeout(() => { goToStage(2); runVideoStep(); }, 3400);
+      triggerPullUnlock();
     } else if (currentStageIdx === 2) {
-      videoTimer = setTimeout(() => { goToStage(3); runVideoStep(); }, 4200);
+      videoTimer = setTimeout(() => { goToStage(3); runVideoStep(); }, 3400);
     } else if (currentStageIdx === 3) {
+      videoTimer = setTimeout(() => { goToStage(4); runVideoStep(); }, 4200);
+    } else if (currentStageIdx === 4) {
       videoTimer = setTimeout(() => {
         document.getElementById("gift-box-btn").click();
         videoTimer = setTimeout(() => runVideoStep(), 1300);
       }, 1800);
-    } else if (currentStageIdx === 4) {
-      videoTimer = setTimeout(() => { goToStage(5); runVideoStep(); }, 3600);
     } else if (currentStageIdx === 5) {
+      videoTimer = setTimeout(() => { goToStage(6); runVideoStep(); }, 3600);
+    } else if (currentStageIdx === 6) {
       videoTimer = setTimeout(() => {
         document.getElementById("wonderland-door").click();
         stopVideoMode();
@@ -420,6 +426,9 @@
       document.getElementById(id).classList.toggle("active", i === index);
     });
 
+    const floating = document.getElementById("floating-controls");
+    if (floating) floating.classList.toggle("hidden", index === 0);
+
     if (stageIds[index] === "stage-tree") {
       animateChristmasTree();
     }
@@ -427,6 +436,50 @@
       initScratchCard();
     }
   }
+
+  // Home Page (Aurora Christmas) Controls & Navigation
+  document.getElementById("home-start-btn").addEventListener("click", () => {
+    if (!isMusicPlaying) startSoundtrack();
+    goToStage(1);
+  });
+
+  document.getElementById("home-video-btn").addEventListener("click", () => {
+    autoplayBtn.click();
+  });
+
+  document.getElementById("home-gift-btn").addEventListener("click", () => {
+    if (!isMusicPlaying) startSoundtrack();
+    goToStage(4);
+  });
+
+  document.getElementById("home-music-btn").addEventListener("click", () => {
+    if (isMusicPlaying) stopSoundtrack();
+    else startSoundtrack();
+  });
+
+  document.getElementById("home-customize-btn").addEventListener("click", () => {
+    document.getElementById("customize-btn").click();
+  });
+
+  document.getElementById("home-btn").addEventListener("click", () => {
+    stopVideoMode();
+    goToStage(0);
+  });
+
+  document.querySelectorAll("[data-jump-stage]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToStage(Number(link.dataset.jumpStage));
+    });
+  });
+
+  document.querySelectorAll("[data-jump-room]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      goToStage(7);
+      showRoom(Number(link.dataset.jumpRoom));
+    });
+  });
 
   // --------------------------------------------------------------------------
   // 5. POLAROID ARTWORK (Santa Sleigh Photo + Painterly SVGs)
@@ -573,7 +626,7 @@
     pullReveal.classList.remove("hidden");
 
     setTimeout(() => {
-      goToStage(1);
+      goToStage(2);
       if (videoModeActive) runVideoStep();
     }, 1800);
   }
@@ -605,7 +658,7 @@
   });
 
   document.getElementById("banner-next-btn").addEventListener("click", () => {
-    goToStage(2);
+    goToStage(3);
   });
 
   // --------------------------------------------------------------------------
@@ -737,7 +790,7 @@
         nextBtn.classList.remove("hidden");
       }
 
-      if (currentStageIdx === 2) {
+      if (currentStageIdx === 3) {
         treeAnimId = requestAnimationFrame(render);
       }
     }
@@ -746,7 +799,7 @@
   }
 
   document.getElementById("tree-next-btn").addEventListener("click", () => {
-    goToStage(3);
+    goToStage(4);
   });
 
   // --------------------------------------------------------------------------
@@ -797,21 +850,21 @@
     ensureAudioEngine();
     playSleighBell();
     launchConfetti();
-    setTimeout(() => goToStage(4), 1100);
+    setTimeout(() => goToStage(5), 1100);
   });
 
   // --------------------------------------------------------------------------
   // 10. STAGE 5 -> 6 -> 7: COLLAGE TO DOOR TO ROOMS
   // --------------------------------------------------------------------------
   document.getElementById("collage-next-btn").addEventListener("click", () => {
-    goToStage(5);
+    goToStage(6);
   });
 
   const doorBtn = document.getElementById("wonderland-door");
   doorBtn.addEventListener("click", () => {
     doorBtn.classList.add("open");
     setTimeout(() => {
-      goToStage(6);
+      goToStage(7);
       showRoom(0);
     }, 950);
   });

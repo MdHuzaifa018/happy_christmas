@@ -7,6 +7,11 @@
   --bg-warm: #f5ebd9;
   --bg-crimson: #7f1d1d;
   --bg-night: #120d16;
+  --midnight-blue: #101b3d;
+  --aurora-teal: #27c6b5;
+  --christmas-gold: #ffe5a3;
+  --snow-white: #f4f7ff;
+  --aurora-purple: #9b8ce8;
   --accent-berry: #b91c1c;
   --accent-pine: #14532d;
   --accent-gold: #e0a846;
@@ -179,6 +184,301 @@ body {
   background: #b91c1c;
   border-color: #fde68a;
   color: #fef3c7;
+}
+
+/* ==========================================================================
+   STAGE 0: AURORA CHRISTMAS HOME PAGE (aurora-two-rosy.vercel.app style)
+   ========================================================================== */
+.aurora-home {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 110px 7% 70px;
+  background-color: var(--midnight-blue);
+  background-image:
+    linear-gradient(90deg, rgba(16, 27, 61, 0.92) 0%, rgba(16, 27, 61, 0.72) 52%, rgba(16, 27, 61, 0.28) 100%),
+    url("assets/santa-sleigh.jpg");
+  background-position: center;
+  background-size: cover;
+  color: var(--snow-white);
+}
+
+.aurora-ribbons {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aurora-band {
+  position: absolute;
+  width: 140%;
+  height: 360px;
+  left: -20%;
+  filter: blur(75px);
+  opacity: 0.26;
+  border-radius: 50%;
+  animation: auroraWave 14s ease-in-out infinite alternate;
+}
+
+.aurora-band.band-1 {
+  top: -90px;
+  background: linear-gradient(90deg, transparent, var(--aurora-teal), var(--aurora-purple), transparent);
+}
+
+.aurora-band.band-2 {
+  top: 40px;
+  background: linear-gradient(90deg, transparent, #34d399, var(--aurora-teal), transparent);
+  animation-delay: -5s;
+  opacity: 0.18;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 20%;
+  right: 12%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--aurora-teal);
+  filter: blur(150px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aurora-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 82px;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(16, 27, 61, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(244, 247, 255, 0.12);
+  z-index: 40;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--snow-white);
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-logo .logo-icon {
+  color: var(--aurora-teal);
+  filter: drop-shadow(0 0 8px var(--aurora-teal));
+}
+
+.navbar-logo strong {
+  color: var(--christmas-gold);
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.navbar-links a {
+  color: var(--snow-white);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: var(--christmas-gold);
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--christmas-gold);
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-pill {
+  padding: 9px 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(244, 247, 255, 0.22);
+  background: rgba(244, 247, 255, 0.08);
+  color: var(--snow-white);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.navbar-pill:hover {
+  border-color: var(--aurora-teal);
+  color: var(--aurora-teal);
+}
+
+.navbar-gift {
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid var(--christmas-gold);
+  background: transparent;
+  color: var(--christmas-gold);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.navbar-gift:hover {
+  background: var(--christmas-gold);
+  color: var(--midnight-blue);
+  box-shadow: 0 0 22px rgba(255, 229, 163, 0.35);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 630px;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  animation: fadeUpIn 0.85s ease forwards;
+}
+
+.hero-subtitle {
+  color: var(--aurora-teal);
+  letter-spacing: 3.5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  color: var(--snow-white);
+  font-size: clamp(2.8rem, 6vw, 4.9rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 22px;
+}
+
+.hero-title span {
+  color: var(--christmas-gold);
+  font-style: italic;
+}
+
+.hero-description {
+  color: rgba(244, 247, 255, 0.84);
+  max-width: 510px;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  margin: 0 0 32px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.hero-button {
+  background: var(--aurora-teal);
+  color: var(--midnight-blue);
+  border: none;
+  border-radius: 30px;
+  padding: 14px 30px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+  background: var(--christmas-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(39, 198, 181, 0.35);
+}
+
+.hero-button-ghost {
+  background: rgba(244, 247, 255, 0.1);
+  color: var(--snow-white);
+  border: 1px solid rgba(244, 247, 255, 0.28);
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.hero-button-ghost:hover {
+  border-color: var(--christmas-gold);
+  color: var(--christmas-gold);
+  transform: translateY(-3px);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 247, 255, 0.68);
+}
+
+.scroll-arrow {
+  font-size: 1rem;
+  animation: bobDown 1.5s ease-in-out infinite;
+}
+
+@keyframes auroraWave {
+  0% { transform: translateX(-6%) translateY(0) scaleY(1); }
+  100% { transform: translateX(6%) translateY(18px) scaleY(1.12); }
+}
+
+@media (max-width: 860px) {
+  .navbar-links { display: none; }
+  .aurora-home { padding: 105px 6% 70px; }
 }
 
 /* ==========================================================================
