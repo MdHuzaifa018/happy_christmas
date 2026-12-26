@@ -110,24 +110,26 @@ body {
    ========================================================================== */
 .santa-flyer {
   position: fixed;
-  top: 14%;
-  left: -380px;
-  width: clamp(220px, 26vw, 360px);
+  top: 16%;
+  left: -60%;
+  width: min(55%, 720px);
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
-  z-index: 60;
+  z-index: 12;
+  pointer-events: auto;
   will-change: transform, left;
-  filter: drop-shadow(0 10px 24px rgba(251, 191, 36, 0.55));
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.35));
   animation: santaGlide 12s linear infinite;
   animation-delay: -2.2s;
 }
 
-.santa-sleigh-svg {
+.santa-sleigh-img {
   width: 100%;
   height: auto;
-  animation: sleighBob 1.8s ease-in-out infinite;
+  display: block;
+  animation: sleighBob 2.2s ease-in-out infinite;
 }
 
 /* Toast Notification */
@@ -197,8 +199,8 @@ body {
   padding: 110px 7% 70px;
   background-color: var(--midnight-blue);
   background-image:
-    linear-gradient(90deg, rgba(16, 27, 61, 0.92) 0%, rgba(16, 27, 61, 0.72) 52%, rgba(16, 27, 61, 0.28) 100%),
-    url("assets/santa-sleigh.jpg");
+    linear-gradient(90deg, #101b3de0 0%, #101b3dad 50%, #101b3d40 100%),
+    url("assets/aurora-village-bg.jpg");
   background-position: center;
   background-size: cover;
   color: var(--snow-white);
@@ -1404,11 +1406,11 @@ body {
 }
 
 @keyframes santaGlide {
-  0% { left: -380px; transform: translateY(18px) rotate(-4deg); }
-  25% { transform: translateY(-14px) rotate(1deg); }
-  50% { transform: translateY(8px) rotate(-2deg); }
-  75% { transform: translateY(-16px) rotate(2deg); }
-  100% { left: calc(100vw + 100px); transform: translateY(10px) rotate(-3deg); }
+  0% { left: -60%; transform: translateY(14px) rotate(2deg); }
+  25% { transform: translateY(-14px) rotate(-1deg); }
+  50% { transform: translateY(8px) rotate(1deg); }
+  75% { transform: translateY(-16px) rotate(-2deg); }
+  100% { left: 108%; transform: translateY(10px) rotate(2deg); }
 }
 
 @keyframes sleighBob {
@@ -1467,7 +1469,7 @@ body {
   .tree-copy .script-eyebrow,
   .tree-copy .serif-heading { text-align: center; }
   .form-row { grid-template-columns: 1fr; }
-  .santa-flyer { width: 170px; top: 52px; }
+  .santa-flyer { width: 82%; top: 18%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
